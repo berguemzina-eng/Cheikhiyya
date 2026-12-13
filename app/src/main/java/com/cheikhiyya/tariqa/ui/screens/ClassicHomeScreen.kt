@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
@@ -43,20 +44,21 @@ import com.cheikhiyya.tariqa.ui.theme.TextDark
 data class ClassicHomeCard(val title: String, val destination: String, val icon: ImageVector)
 
 private val CLASSIC_HOME_CARDS = listOf(
-    ClassicHomeCard("الشيخ الحالي للطريقة", "sidi_hamza", Icons.Filled.Person),
+    ClassicHomeCard("الشيخ الحالي", "sidi_hamza", Icons.Filled.Person),
     ClassicHomeCard("الطريقة الشيخية", "tariqa_cheikhiyya", Icons.Filled.Star),
     ClassicHomeCard("التصوف", "tassawof", Icons.Filled.MenuBook),
     ClassicHomeCard("سلسلة الطريقة", "silsila_chooser", Icons.Filled.AccountTree),
     ClassicHomeCard("حزب الفلاح", "hizb_al_falah", Icons.Filled.VolunteerActivism),
     ClassicHomeCard("الحضرة", "hadra", Icons.Filled.NightsStay),
     ClassicHomeCard("الياقوتة", "yaqouta", Icons.Filled.AutoAwesome),
-    ClassicHomeCard("سلسلة الشيخ بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
-    ClassicHomeCard("البحث في المحتوى", "search", Icons.Filled.Search),
+    ClassicHomeCard("سلسلة بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
+    ClassicHomeCard("البحث", "search", Icons.Filled.Search),
     ClassicHomeCard("المسبحة", "tasbih", Icons.Filled.Circle),
     ClassicHomeCard("شروط الانتساب", "tariqa_conditions", Icons.Filled.CheckCircle),
     ClassicHomeCard("العهد والبيعة", "baya_adab", Icons.Filled.Handshake),
-    ClassicHomeCard("المواسم والمناسبات", "calendar", Icons.Filled.Event),
+    ClassicHomeCard("المواسم", "calendar", Icons.Filled.Event),
     ClassicHomeCard("خريطة الزوايا", "zawiya_map", Icons.Filled.Map),
+    ClassicHomeCard("الإعدادات", "settings", Icons.Filled.Settings),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -144,10 +146,10 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
 
             // ===== Cuadrícula de accesos =====
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Fixed(3),
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     WirdProgressCard(onNavigate)
@@ -171,32 +173,56 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
 
 @Composable
 private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
-    Row(
+    // مربع صغير: الأيقونة داخل نجمة ثمانية خضراء بإطار ذهبي، وتحتها الاسم
+    val shape = RoundedCornerShape(12.dp)
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.dp, RoundedCornerShape(14.dp))
-            .background(com.cheikhiyya.tariqa.ui.theme.CardBg, RoundedCornerShape(14.dp))
-            .border(1.dp, BorderColor, RoundedCornerShape(14.dp))
+            .background(com.cheikhiyya.tariqa.ui.theme.CardBg, shape)
+            .border(1.dp, BorderColor, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier.size(32.dp).background(Primary, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(card.icon, contentDescription = null, tint = Gold, modifier = Modifier.size(16.dp))
-        }
-        Spacer(Modifier.width(10.dp))
+        EightPointStarIcon(card.icon)
+        Spacer(Modifier.height(6.dp))
         Text(
             card.title,
             color = TextDark,
-            textAlign = TextAlign.Right,
+            textAlign = TextAlign.Center,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 12.5.sp,
-            lineHeight = 16.sp,
-            modifier = Modifier.weight(1f),
+            fontSize = 11.5.sp,
+            lineHeight = 15.sp,
+            maxLines = 2,
+            minLines = 2,
+            modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+/** أيقونة داخل نجمة ثمانية (مربعان متراكبان، أحدهما مائل 45°). */
+@Composable
+private fun EightPointStarIcon(icon: ImageVector) {
+    Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.size(40.dp)) {
+            val side = size.minDimension * 0.70f
+            val topLeft = androidx.compose.ui.geometry.Offset((size.width - side) / 2f, (size.height - side) / 2f)
+            val sq = androidx.compose.ui.geometry.Size(side, side)
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+            listOf(0f, 45f).forEach { angle ->
+                rotate(angle) {
+                    drawRect(Primary, topLeft = topLeft, size = sq)
+                    drawRect(Gold, topLeft = topLeft, size = sq, style = stroke)
+                }
+            }
+            // نعيد ملء داخل المربعين حتى يبقى إطار النجمة الخارجي فقط
+            val inset = 1.5.dp.toPx()
+            val innerTopLeft = topLeft + androidx.compose.ui.geometry.Offset(inset, inset)
+            val innerSize = androidx.compose.ui.geometry.Size(side - 2 * inset, side - 2 * inset)
+            drawRect(Primary, topLeft = innerTopLeft, size = innerSize)
+            rotate(45f) { drawRect(Primary, topLeft = innerTopLeft, size = innerSize) }
+        }
+        Icon(icon, contentDescription = null, tint = GoldLight, modifier = Modifier.size(17.dp))
     }
 }
 
