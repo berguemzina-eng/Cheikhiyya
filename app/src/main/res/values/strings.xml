@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">الطريقة الشيخية</string>
+    <string name="widget_name">حكمة اليوم — الطريقة الشيخية</string>
+    <string name="widget_description">حكمة من أقوال الطريقة تتغير كل يوم</string>
+</resources>
