@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.TariqaCheikhiyya" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#06251C</item>
+        <item name="android:windowBackground">#06251C</item>
+    </style>
+</resources>

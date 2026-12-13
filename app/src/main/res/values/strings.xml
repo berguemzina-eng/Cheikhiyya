@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">الطريقة الشيخية</string>
+    <string name="widget_name">بيت اليوم — الياقوتة</string>
+    <string name="widget_description">بيت من قصيدة الياقوتة يتغير كل يوم</string>
+</resources>
