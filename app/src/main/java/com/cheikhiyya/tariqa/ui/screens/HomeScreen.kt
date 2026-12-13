@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -232,6 +233,7 @@ fun HikmaOfDayCard(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .height(androidx.compose.foundation.layout.IntrinsicSize.Min)
+            .clip(RoundedCornerShape(12.dp))
             .background(com.cheikhiyya.tariqa.ui.theme.CardDone),
         verticalAlignment = Alignment.CenterVertically,
     ) {
