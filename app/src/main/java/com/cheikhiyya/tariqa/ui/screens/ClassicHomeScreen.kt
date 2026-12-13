@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
@@ -48,7 +47,7 @@ private val CLASSIC_AWRAD_CARDS = listOf(
     ClassicHomeCard("حزب الفلاح", "hizb_al_falah", Icons.Filled.VolunteerActivism),
     ClassicHomeCard("الحضرة", "hadra", Icons.Filled.NightsStay),
     ClassicHomeCard("الياقوتة", "yaqouta", Icons.Filled.AutoAwesome),
-    ClassicHomeCard("المسبحة", "tasbih", Icons.Filled.Circle),
+    ClassicHomeCard("المسبحة", "tasbih", com.cheikhiyya.tariqa.ui.theme.TasbihIcon),
 )
 
 // المجموعة الثانية: الطريقة وتاريخها
@@ -164,13 +163,13 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
                     HikmaOfDayCard()
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionHeader("الأوراد")
+                    SectionHeader("الأوراد", top = 6.dp, bottom = 0.dp, horizontal = 4.dp)
                 }
                 items(CLASSIC_AWRAD_CARDS) { card ->
                     ClassicHomeCardItem(card) { onNavigate(card.destination) }
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionHeader("الطريقة وتاريخها")
+                    SectionHeader("الطريقة وتاريخها", top = 6.dp, bottom = 0.dp, horizontal = 4.dp)
                 }
                 items(CLASSIC_TARIQA_CARDS) { card ->
                     ClassicHomeCardItem(card) { onNavigate(card.destination) }
@@ -193,11 +192,11 @@ private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
             .background(com.cheikhiyya.tariqa.ui.theme.CardBg, shape)
             .border(1.dp, BorderColor, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 2.dp, vertical = 8.dp),
+            .padding(horizontal = 2.dp, vertical = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         EightPointStarIcon(card.icon)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             card.title,
             color = TextDark,
@@ -206,35 +205,51 @@ private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
             fontSize = 10.5.sp,
             lineHeight = 14.sp,
             maxLines = 2,
-            minLines = 2,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
 
-/** أيقونة داخل نجمة ثمانية (مربعان متراكبان، أحدهما مائل 45°). */
+/**
+ * أيقونة داخل نجمة ثمانية «زمرّد مضيء»: تدرّج زمرّدي من الأعلى نحو الأسفل
+ * كأنه ضوء على حجر كريم، وإطار ذهبي متدرّج، وأيقونة بذهبي فاتح.
+ */
 @Composable
 private fun EightPointStarIcon(icon: ImageVector) {
-    Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-        androidx.compose.foundation.Canvas(modifier = Modifier.size(36.dp)) {
-            val side = size.minDimension * 0.70f
-            val topLeft = androidx.compose.ui.geometry.Offset((size.width - side) / 2f, (size.height - side) / 2f)
-            val sq = androidx.compose.ui.geometry.Size(side, side)
-            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
-            listOf(0f, 45f).forEach { angle ->
-                rotate(angle) {
-                    drawRect(Primary, topLeft = topLeft, size = sq)
-                    drawRect(Gold, topLeft = topLeft, size = sq, style = stroke)
+    Box(modifier = Modifier.size(38.dp), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.size(38.dp)) {
+            val c = center
+            val half = size.minDimension * 0.36f
+            // مربع مستقيم ومربع مائل 45°، ثم نوحّدهما في شكل نجمة واحد
+            fun square(angleDeg: Double): androidx.compose.ui.graphics.Path {
+                val p = androidx.compose.ui.graphics.Path()
+                for (k in 0 until 4) {
+                    val a = Math.toRadians(angleDeg + 45.0 + k * 90.0)
+                    val r = half * 1.4142f
+                    val x = c.x + r * kotlin.math.cos(a).toFloat()
+                    val y = c.y + r * kotlin.math.sin(a).toFloat()
+                    if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
                 }
+                p.close()
+                return p
             }
-            // نعيد ملء داخل المربعين حتى يبقى إطار النجمة الخارجي فقط
-            val inset = 1.5.dp.toPx()
-            val innerTopLeft = topLeft + androidx.compose.ui.geometry.Offset(inset, inset)
-            val innerSize = androidx.compose.ui.geometry.Size(side - 2 * inset, side - 2 * inset)
-            drawRect(Primary, topLeft = innerTopLeft, size = innerSize)
-            rotate(45f) { drawRect(Primary, topLeft = innerTopLeft, size = innerSize) }
+            val star = androidx.compose.ui.graphics.Path().apply {
+                op(square(0.0), square(45.0), androidx.compose.ui.graphics.PathOperation.Union)
+            }
+            val emerald = Brush.radialGradient(
+                colors = listOf(Color(0xFF1F7A57), Color(0xFF0B3D2E), Color(0xFF06251C)),
+                center = androidx.compose.ui.geometry.Offset(c.x, size.height * 0.32f),
+                radius = size.minDimension * 0.72f,
+            )
+            val gold = Brush.linearGradient(
+                colors = listOf(Color(0xFFF3DE9A), Color(0xFFC9A24B), Color(0xFF8E6A22)),
+                start = androidx.compose.ui.geometry.Offset.Zero,
+                end = androidx.compose.ui.geometry.Offset(size.width, size.height),
+            )
+            drawPath(star, emerald)
+            drawPath(star, gold, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.8.dp.toPx()))
         }
-        Icon(icon, contentDescription = null, tint = GoldLight, modifier = Modifier.size(15.dp))
+        Icon(icon, contentDescription = null, tint = Color(0xFFF3DE9A), modifier = Modifier.size(15.dp))
     }
 }
 
