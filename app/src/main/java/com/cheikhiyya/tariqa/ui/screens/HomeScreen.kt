@@ -190,65 +190,74 @@ fun HomeScreen(onNavigate: (String) -> Unit) {
 }
 
 
-/** بطاقة «ورد اليوم» مع حلقة التقدّم (مشتركة بين التصميمين). */
+/** «ورد اليوم» كشريط رفيع: خانة لكل ورد تمتلئ بالذهبي عند إتمامه. */
 @Composable
 fun WirdProgressCard(onNavigate: (String) -> Unit, modifier: Modifier = Modifier) {
-        val done = AppSettings.wirdDone.count { id -> WIRD_ITEMS.any { it.id == id } }
-        val total = WIRD_ITEMS.size
-        GlassCard(modifier = modifier, onClick = { onNavigate("awrad") }) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ProgressRing(fraction = done.toFloat() / total, size = 72.dp) {
-                    Text("${(done * 100) / total}٪", color = TextDark, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                }
-                Spacer(Modifier.width(16.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("ورد اليوم", color = TextDark, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text(
-                        when {
-                            done == total -> "أتممت وردك اليوم، تقبّل الله"
-                            done == 0 -> "ابدأ وردك اليومي"
-                            else -> "بقي ${total - done} من $total"
-                        },
-                        color = TextMuted,
-                        fontSize = 13.sp,
-                    )
-                    val streak = AppSettings.wirdStreak()
-                    if (streak > 0) {
-                        Text("المداومة: $streak ${if (streak in 3..10) "أيام" else "يوما"} متتالية", color = Gold, fontSize = 12.sp)
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text("متابعة ←", color = com.cheikhiyya.tariqa.ui.theme.PrimaryText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                }
+    val done = AppSettings.wirdDone
+    val count = WIRD_ITEMS.count { it.id in done }
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(CardBg, shape)
+            .border(1.dp, BorderColor, shape)
+            .clickable { onNavigate("awrad") }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("ورد اليوم", color = TextDark, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.width(12.dp))
+        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            WIRD_ITEMS.forEach { item ->
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .height(6.dp)
+                        .background(if (item.id in done) Gold else BorderColor, RoundedCornerShape(3.dp)),
+                )
             }
         }
+        Spacer(Modifier.width(12.dp))
+        Text("$count/${WIRD_ITEMS.size}", color = TextMuted, fontSize = 12.sp)
     }
+}
 
-/** بطاقة «حكمة اليوم» مع المشاركة كصورة (مشتركة بين التصميمين). */
+/** «حكمة اليوم» كاقتباس مخطوط رفيع، مع المشاركة كصورة. */
 @Composable
 fun HikmaOfDayCard(modifier: Modifier = Modifier) {
     val sufi = LocalSufiFont.current
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val hikma = remember { com.cheikhiyya.tariqa.data.hikmaOfTheDay(java.time.LocalDate.now().toEpochDay()) }
-        GlassCard(modifier = modifier) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("حكمة اليوم", color = Gold, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                IconButton(onClick = { com.cheikhiyya.tariqa.util.ShareCard.share(context, hikma.text, hikma.author) }) {
-                    Icon(androidx.compose.material.icons.Icons.Filled.Share, contentDescription = "مشاركة كصورة", tint = TextMuted, modifier = Modifier.size(18.dp))
-                }
-            }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val hikma = remember { com.cheikhiyya.tariqa.data.hikmaOfTheDay(java.time.LocalDate.now().toEpochDay()) }
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(androidx.compose.foundation.layout.IntrinsicSize.Min)
+            .background(com.cheikhiyya.tariqa.ui.theme.CardDone),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .width(3.dp)
+                .fillMaxSize()
+                .background(Gold),
+        )
+        Column(modifier = Modifier.weight(1f).padding(start = 12.dp, top = 8.dp, bottom = 8.dp)) {
             Text(
                 "«${hikma.text}»",
                 color = TextDark,
                 fontFamily = sufi,
-                fontSize = 18.sp,
-                lineHeight = 32.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
+                fontSize = 15.sp,
+                lineHeight = 24.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.height(6.dp))
-            Text(hikma.author, color = TextMuted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("حكمة اليوم · ${hikma.author}", color = TextMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        IconButton(onClick = { com.cheikhiyya.tariqa.util.ShareCard.share(context, hikma.text, hikma.author) }) {
+            Icon(Icons.Filled.Share, contentDescription = "مشاركة كصورة", tint = TextMuted, modifier = Modifier.size(18.dp))
         }
     }
+}
 
 /** «تابع القراءة»: آخر المقالات المقروءة أو مقترحات (مشتركة بين التصميمين). */
 @Composable
