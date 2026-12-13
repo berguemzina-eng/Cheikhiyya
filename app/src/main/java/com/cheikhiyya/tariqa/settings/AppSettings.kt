@@ -39,7 +39,7 @@ object AppSettings {
         private set
 
     /** true = التصميم الكلاسيكي (القديم)، false = «الزمرّد والنور» (الجديد). */
-    var classicDesign by mutableStateOf(false)
+    var classicDesign by mutableStateOf(true)
         private set
 
     // ===================== التذكير بالورد =====================
@@ -77,7 +77,7 @@ object AppSettings {
         val p = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = p
         darkMode = p.getBoolean(KEY_DARK, false)
-        classicDesign = p.getBoolean(KEY_CLASSIC, false)
+        classicDesign = p.getBoolean(KEY_CLASSIC, true)
         remindersEnabled = p.getBoolean(KEY_REMIND, false)
         morningMinutes = p.getInt(KEY_MORNING, 6 * 60 + 30)
         eveningMinutes = p.getInt(KEY_EVENING, 19 * 60)
