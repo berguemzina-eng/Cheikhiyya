@@ -51,7 +51,7 @@ private val CLASSIC_HOME_CARDS = listOf(
     ClassicHomeCard("حزب الفلاح", "hizb_al_falah", Icons.Filled.VolunteerActivism),
     ClassicHomeCard("الحضرة", "hadra", Icons.Filled.NightsStay),
     ClassicHomeCard("الياقوتة", "yaqouta", Icons.Filled.AutoAwesome),
-    ClassicHomeCard("سلسلة بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
+    ClassicHomeCard("سلسلة الشيخ بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
     ClassicHomeCard("البحث", "search", Icons.Filled.Search),
     ClassicHomeCard("المسبحة", "tasbih", Icons.Filled.Circle),
     ClassicHomeCard("شروط الانتساب", "tariqa_conditions", Icons.Filled.CheckCircle),
