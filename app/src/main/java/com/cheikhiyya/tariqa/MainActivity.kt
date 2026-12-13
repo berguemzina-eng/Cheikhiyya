@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // تحميل الإعدادات المحفوظة (الوضع الليلي، حجم الخط، العدادات)
         AppSettings.init(this)
+        com.cheikhiyya.tariqa.util.Reminders.schedule(this)
         // شريط الحالة بأيقونات فاتحة فوق الخلفية الزمرّدية
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
@@ -42,7 +43,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun AppRoot() {
-    var showSplash by remember { mutableStateOf(true) }
+    var showSplash by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
     if (showSplash) {
         SplashScreen(onFinished = { showSplash = false })
     } else {
