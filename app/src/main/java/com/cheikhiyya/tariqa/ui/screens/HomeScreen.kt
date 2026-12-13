@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -183,6 +184,31 @@ fun HomeScreen(onNavigate: (String) -> Unit) {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
+                }
+            }
+
+            // ===== حكمة اليوم =====
+            item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val hikma = remember { com.cheikhiyya.tariqa.data.hikmaOfTheDay(java.time.LocalDate.now().toEpochDay()) }
+                GlassCard(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("حكمة اليوم", color = Gold, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                        IconButton(onClick = { com.cheikhiyya.tariqa.util.ShareCard.share(context, hikma.text, hikma.author) }) {
+                            Icon(androidx.compose.material.icons.Icons.Filled.Share, contentDescription = "مشاركة كصورة", tint = TextMuted, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                    Text(
+                        "«${hikma.text}»",
+                        color = TextDark,
+                        fontFamily = sufi,
+                        fontSize = 18.sp,
+                        lineHeight = 32.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(hikma.author, color = TextMuted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
             }
 

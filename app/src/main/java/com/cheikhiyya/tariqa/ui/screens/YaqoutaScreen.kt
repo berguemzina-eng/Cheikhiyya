@@ -190,11 +190,10 @@ fun YaqoutaScreen(onBack: () -> Unit, initialVerse: Int = -1) {
                         isBookmarked = verse.number == savedVerseNumber,
                         isPlaying = verse.number == playingVerse,
                         onShare = {
-                            shareText(
+                            com.cheikhiyya.tariqa.util.ShareCard.share(
                                 context,
-                                "الياقوتة — البيت ${verse.number}\n\n" +
-                                    verse.text.replace(Regex("\\s+"), " ").replace(" == ", "\n") +
-                                    "\n\n— تطبيق الطريقة الشيخية الشاذلية",
+                                verse.text.replace(Regex("\\s+"), " ").replace(" == ", "\n"),
+                                "الياقوتة — البيت ${verse.number}",
                             )
                         },
                         onPlayFromHere = if (audioId != 0 && verse.number <= YAQOUTA_TIMINGS_MS.size) {

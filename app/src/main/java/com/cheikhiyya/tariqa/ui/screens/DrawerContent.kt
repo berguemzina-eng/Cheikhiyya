@@ -49,6 +49,10 @@ internal fun iconFor(name: String?): ImageVector = when (name) {
     "settings" -> Icons.Filled.Settings
     "series" -> Icons.Filled.AutoStories
     "tree" -> Icons.Filled.AccountTree
+    "event" -> Icons.Filled.Event
+    "map" -> Icons.Filled.Map
+    "glossary" -> Icons.Filled.LibraryBooks
+    "privacy" -> Icons.Filled.PrivacyTip
     else -> Icons.Filled.FiberManualRecord
 }
 
