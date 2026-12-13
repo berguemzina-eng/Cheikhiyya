@@ -347,9 +347,9 @@ fun ProgressRing(fraction: Float, size: Dp, stroke: Dp = 7.dp, center: @Composab
 }
 
 @Composable
-fun SectionHeader(title: String) {
+fun SectionHeader(title: String, top: Dp = 20.dp, bottom: Dp = 10.dp, horizontal: Dp = 20.dp) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = horizontal, end = horizontal, top = top, bottom = bottom),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(6.dp).background(Gold, CircleShape))
