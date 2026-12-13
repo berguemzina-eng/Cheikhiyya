@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -30,7 +31,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 
-private const val SPLASH_DURATION_MS = 3000L
+// شاشة البداية قصيرة (ثانية واحدة) ويمكن تخطيها بلمسة
+private const val SPLASH_DURATION_MS = 1000L
 
 @Composable
 fun SplashScreen(onFinished: () -> Unit) {
@@ -40,16 +42,24 @@ fun SplashScreen(onFinished: () -> Unit) {
 
     LaunchedEffect(Unit) {
         scope.launch {
-            scale.animateTo(1f, animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing))
+            scale.animateTo(1f, animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing))
         }
         scope.launch {
-            alpha.animateTo(1f, animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing))
+            alpha.animateTo(1f, animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing))
         }
         delay(SPLASH_DURATION_MS)
         onFinished()
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Primary)) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Primary)
+            .clickable(
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = null,
+            ) { onFinished() },
+    ) {
         IslamicPatternBackground(modifier = Modifier.fillMaxSize())
 
         Column(
