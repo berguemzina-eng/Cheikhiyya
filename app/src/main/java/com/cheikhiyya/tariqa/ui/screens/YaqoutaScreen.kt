@@ -86,6 +86,9 @@ fun YaqoutaScreen(onBack: () -> Unit, initialVerse: Int = -1) {
         showResumeBanner = false
     }
 
+    androidx.compose.material3.ProvideTextStyle(
+        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalSufiFont.current),
+    ) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -230,6 +233,7 @@ fun YaqoutaScreen(onBack: () -> Unit, initialVerse: Int = -1) {
                 }
             }
         }
+    }
     }
 }
 
