@@ -86,14 +86,14 @@ fun SettingsScreen(onBack: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     DesignOption(
                         title = "الزمرّد والنور",
-                        subtitle = "الجديد",
+                        subtitle = "الثاني",
                         background = com.cheikhiyya.tariqa.ui.theme.EmeraldDeep,
                         selected = !AppSettings.classicDesign,
                         modifier = Modifier.weight(1f),
                     ) { AppSettings.updateClassicDesign(false) }
                     DesignOption(
                         title = "الكلاسيكي",
-                        subtitle = "القديم",
+                        subtitle = "الافتراضي",
                         background = Primary,
                         selected = AppSettings.classicDesign,
                         modifier = Modifier.weight(1f),
