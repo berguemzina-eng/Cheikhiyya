@@ -68,38 +68,28 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize()) {
             // التصميم الكلاسيكي (الإصدار 1.2) — يُختار من الإعدادات
-            // ===== Cabecera: silueta festoneada (marco islámico), tamaño equilibrado =====
+            // ===== الترويسة المختصرة: «ختم على لوح» =====
+            // الشعار الدائري كختم ذهبي يتراكب على لوح كريمي يحمل الخط،
+            // وتحته سطر واحد يجمع الشعار النصي والتاريخ الهجري.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .shadow(6.dp, ScallopedBottomShape())
                     .background(
-                        Brush.verticalGradient(listOf(Primary, PrimaryLight, Primary)),
+                        Brush.verticalGradient(listOf(Primary, PrimaryLight)),
                         ScallopedBottomShape(),
                     ),
             ) {
-                // Resplandor radial dorado detrás del medallón
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(200.dp)
-                        .align(Alignment.TopCenter)
-                        .background(
-                            Brush.radialGradient(
-                                colors = listOf(Gold.copy(alpha = 0.20f), Color.Transparent),
-                                radius = 380f,
-                            ),
-                        ),
+                // نقش النجمة الثمانية الخفيف
+                com.cheikhiyya.tariqa.ui.theme.IslamicPatternBackground(
+                    modifier = Modifier.matchParentSize(),
+                    lineColor = Gold.copy(alpha = 0.10f),
+                    tileSize = 90f,
                 )
 
-                // Ornamentos en las esquinas superiores
-                IslamicCornerOrnament(modifier = Modifier.size(40.dp).align(Alignment.TopStart).padding(10.dp), rotationDegrees = 0f)
-                IslamicCornerOrnament(modifier = Modifier.size(40.dp).align(Alignment.TopEnd).padding(10.dp), rotationDegrees = 90f)
-
-                Column(modifier = Modifier.fillMaxWidth().statusBarsPadding()) {
-                    // Barra superior: icono de menú, dentro de la misma superficie verde
+                Column(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(bottom = 26.dp)) {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onClick = onOpenDrawer) {
@@ -114,65 +104,64 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
                         }
                     }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp, bottom = 34.dp, start = 24.dp, end = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    // Medallón: anillos dorados detrás del logo
-                    Box(contentAlignment = Alignment.Center) {
-                        IslamicMedallionBackdrop(modifier = Modifier.size(126.dp))
+                    // الختم + اللوح
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Box(
                             modifier = Modifier
-                                .size(84.dp)
-                                .shadow(3.dp, CircleShape)
-                                .background(com.cheikhiyya.tariqa.ui.theme.CreamFixed, CircleShape)
-                                .border(1.dp, Gold.copy(alpha = 0.6f), CircleShape),
+                                .fillMaxWidth()
+                                .height(52.dp)
+                                .padding(start = 34.dp)
+                                .shadow(3.dp, RoundedCornerShape(26.dp))
+                                .background(com.cheikhiyya.tariqa.ui.theme.CreamFixed, RoundedCornerShape(26.dp))
+                                .border(1.dp, Gold, RoundedCornerShape(26.dp))
+                                .padding(start = 44.dp, end = 16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Image(
-                                painter = painterResource(id = R.drawable.logo_circular),
-                                contentDescription = "شعار الطريقة الشيخية",
-                                modifier = Modifier.size(70.dp),
+                                painter = painterResource(id = R.drawable.logo_horizontal),
+                                contentDescription = "الطريقة الشيخية الشاذلية",
+                                modifier = Modifier.fillMaxWidth().height(30.dp),
                             )
                         }
+                        // الختم الدائري (على الجهة اليمنى في العربية)
+                        Box(
+                            modifier = Modifier.align(Alignment.CenterStart).size(78.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            IslamicMedallionBackdrop(modifier = Modifier.size(78.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(62.dp)
+                                    .shadow(4.dp, CircleShape)
+                                    .background(com.cheikhiyya.tariqa.ui.theme.CreamFixed, CircleShape)
+                                    .border(2.dp, Gold, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.logo_circular),
+                                    contentDescription = "شعار الطريقة الشيخية",
+                                    modifier = Modifier.size(52.dp),
+                                )
+                            }
+                        }
                     }
-                    Spacer(Modifier.height(16.dp))
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(0.78f)
-                            .shadow(2.dp, RoundedCornerShape(10.dp))
-                            .background(com.cheikhiyya.tariqa.ui.theme.CreamFixed, RoundedCornerShape(10.dp))
-                            .padding(vertical = 7.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.logo_horizontal),
-                            contentDescription = "الطريقة الشيخية الشاذلية",
-                            modifier = Modifier.fillMaxWidth(0.92f).height(28.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "( طريقة أسلاف بيضاء نقية )",
-                        color = GoldLight,
-                        fontSize = 12.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+
+                    // سطر واحد: الشعار النصي · التاريخ الهجري
                     val hijri = remember { classicHijriToday() }
-                    if (hijri.isNotEmpty()) {
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            hijri,
-                            color = Color.White.copy(alpha = 0.85f),
-                            fontSize = 11.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("طريقة أسلاف بيضاء نقية", color = GoldLight, fontSize = 12.sp)
+                        if (hijri.isNotEmpty()) {
+                            Text("  ✦  ", color = Gold, fontSize = 10.sp)
+                            Text(hijri, color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
+                        }
                     }
-                }
                 }
             }
 
