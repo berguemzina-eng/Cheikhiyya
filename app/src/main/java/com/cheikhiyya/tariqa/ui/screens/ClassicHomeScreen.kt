@@ -43,22 +43,28 @@ import com.cheikhiyya.tariqa.ui.theme.TextDark
 
 data class ClassicHomeCard(val title: String, val destination: String, val icon: ImageVector)
 
-private val CLASSIC_HOME_CARDS = listOf(
-    ClassicHomeCard("الشيخ الحالي", "sidi_hamza", Icons.Filled.Person),
-    ClassicHomeCard("الطريقة الشيخية", "tariqa_cheikhiyya", Icons.Filled.Star),
-    ClassicHomeCard("التصوف", "tassawof", Icons.Filled.MenuBook),
-    ClassicHomeCard("سلسلة الطريقة", "silsila_chooser", Icons.Filled.AccountTree),
+// المجموعة الأولى: الأوراد
+private val CLASSIC_AWRAD_CARDS = listOf(
     ClassicHomeCard("حزب الفلاح", "hizb_al_falah", Icons.Filled.VolunteerActivism),
     ClassicHomeCard("الحضرة", "hadra", Icons.Filled.NightsStay),
     ClassicHomeCard("الياقوتة", "yaqouta", Icons.Filled.AutoAwesome),
-    ClassicHomeCard("سلسلة الشيخ بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
-    ClassicHomeCard("البحث", "search", Icons.Filled.Search),
     ClassicHomeCard("المسبحة", "tasbih", Icons.Filled.Circle),
+)
+
+// المجموعة الثانية: الطريقة وتاريخها
+private val CLASSIC_TARIQA_CARDS = listOf(
+    ClassicHomeCard("الشيخ الحالي", "sidi_hamza", Icons.Filled.Person),
+    ClassicHomeCard("المؤسس سيدي الشيخ", "sidi_abdelkader", Icons.Filled.Mosque),
+    ClassicHomeCard("الطريقة الشيخية", "tariqa_cheikhiyya", Icons.Filled.Star),
+    ClassicHomeCard("التصوف", "tassawof", Icons.Filled.MenuBook),
+    ClassicHomeCard("سلسلة الطريقة", "silsila_chooser", Icons.Filled.AccountTree),
+    ClassicHomeCard("سلسلة الشيخ بوعمامة", "bouamama_intro", Icons.Filled.AutoStories),
     ClassicHomeCard("شروط الانتساب", "tariqa_conditions", Icons.Filled.CheckCircle),
     ClassicHomeCard("العهد والبيعة", "baya_adab", Icons.Filled.Handshake),
+    ClassicHomeCard("الأذكار العامة", "adkar_amma", Icons.Filled.FormatQuote),
     ClassicHomeCard("المواسم", "calendar", Icons.Filled.Event),
     ClassicHomeCard("خريطة الزوايا", "zawiya_map", Icons.Filled.Map),
-    ClassicHomeCard("الإعدادات", "settings", Icons.Filled.Settings),
+    ClassicHomeCard("كل الأقسام", "library", Icons.Filled.LocalLibrary),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -146,7 +152,7 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
 
             // ===== Cuadrícula de accesos =====
             LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
+                columns = GridCells.Fixed(4),
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -158,13 +164,19 @@ fun ClassicHomeScreen(onOpenDrawer: () -> Unit, onNavigate: (String) -> Unit) {
                     HikmaOfDayCard()
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    ContinueReadingSection(onNavigate)
+                    SectionHeader("الأوراد")
+                }
+                items(CLASSIC_AWRAD_CARDS) { card ->
+                    ClassicHomeCardItem(card) { onNavigate(card.destination) }
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionHeader("الأقسام")
+                    SectionHeader("الطريقة وتاريخها")
                 }
-                items(CLASSIC_HOME_CARDS) { card ->
+                items(CLASSIC_TARIQA_CARDS) { card ->
                     ClassicHomeCardItem(card) { onNavigate(card.destination) }
+                }
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Spacer(Modifier.height(16.dp))
                 }
             }
         }
@@ -181,7 +193,7 @@ private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
             .background(com.cheikhiyya.tariqa.ui.theme.CardBg, shape)
             .border(1.dp, BorderColor, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 10.dp),
+            .padding(horizontal = 2.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         EightPointStarIcon(card.icon)
@@ -191,8 +203,8 @@ private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
             color = TextDark,
             textAlign = TextAlign.Center,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 11.5.sp,
-            lineHeight = 15.sp,
+            fontSize = 10.5.sp,
+            lineHeight = 14.sp,
             maxLines = 2,
             minLines = 2,
             modifier = Modifier.fillMaxWidth(),
@@ -203,8 +215,8 @@ private fun ClassicHomeCardItem(card: ClassicHomeCard, onClick: () -> Unit) {
 /** أيقونة داخل نجمة ثمانية (مربعان متراكبان، أحدهما مائل 45°). */
 @Composable
 private fun EightPointStarIcon(icon: ImageVector) {
-    Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-        androidx.compose.foundation.Canvas(modifier = Modifier.size(40.dp)) {
+    Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.size(36.dp)) {
             val side = size.minDimension * 0.70f
             val topLeft = androidx.compose.ui.geometry.Offset((size.width - side) / 2f, (size.height - side) / 2f)
             val sq = androidx.compose.ui.geometry.Size(side, side)
@@ -222,7 +234,7 @@ private fun EightPointStarIcon(icon: ImageVector) {
             drawRect(Primary, topLeft = innerTopLeft, size = innerSize)
             rotate(45f) { drawRect(Primary, topLeft = innerTopLeft, size = innerSize) }
         }
-        Icon(icon, contentDescription = null, tint = GoldLight, modifier = Modifier.size(17.dp))
+        Icon(icon, contentDescription = null, tint = GoldLight, modifier = Modifier.size(15.dp))
     }
 }
 
