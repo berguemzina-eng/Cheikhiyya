@@ -46,20 +46,12 @@ fun LibraryScreen(onNavigate: (String) -> Unit) {
     val favorites = AppSettings.favorites.mapNotNull { findArticle(it) }.sortedBy { it.title }
     val sections = MENU.filter { it.id !in setOf("home", "search") }
 
+    Column(modifier = Modifier.fillMaxSize().background(com.cheikhiyya.tariqa.ui.theme.Cream)) {
+    CheikhiyyaTopBar(title = "المكتبة", onBack = {}, showBack = false)
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(com.cheikhiyya.tariqa.ui.theme.Cream),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
     ) {
-        item {
-            Text(
-                "المكتبة",
-                color = com.cheikhiyya.tariqa.ui.theme.PrimaryText,
-                fontFamily = LocalSufiFont.current,
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                modifier = Modifier.statusBarsPadding().padding(start = 20.dp, top = 20.dp, bottom = 4.dp),
-            )
-        }
 
         if (favorites.isNotEmpty()) {
             item {
@@ -100,5 +92,6 @@ fun LibraryScreen(onNavigate: (String) -> Unit) {
                 }
             }
         }
+    }
     }
 }
