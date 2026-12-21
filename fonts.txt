@@ -1,0 +1,24 @@
+# ============================================================
+#  خطوط التطبيق — غيّر هذا الملف فقط لتغيير الخط
+# ============================================================
+#
+#  اكتب بعد علامة = اسم أي خط من Google Fonts (fonts.google.com)
+#  كما هو مكتوب هناك بالإنجليزية، ثم احفظ الملف (Commit).
+#  البناء على GitHub ينزّل الخط تلقائياً ويضعه في التطبيق.
+#
+#  أمثلة لخطوط عناوين:  Amiri, Aref Ruqaa, Aref Ruqaa Ink, Ruwudu,
+#      Harmattan, Gulzar, Reem Kufi, Reem Kufi Ink, El Messiri,
+#      Katibeh, Qahiri, Kufam, Mirza, Rakkas, Lateef
+#
+#  أمثلة لخطوط نصوص:  Alexandria, Noto Naskh Arabic, Cairo,
+#      Tajawal, Scheherazade New, IBM Plex Sans Arabic,
+#      Readex Pro, Noto Sans Arabic, Zain, Harmattan, Amiri
+#
+#  إن كُتب اسم خاطئ لا يتوقف البناء، ويظهر خط الهاتف العادي.
+# ------------------------------------------------------------
+
+# خط العناوين (رأس الصفحات، اسم الطريقة، عناوين المقالات، صور المشاركة)
+TITLE=Amiri
+
+# خط النصوص (المقالات، الأبيات، الأذكار، الأزرار وكل باقي التطبيق)
+BODY=Alexandria
