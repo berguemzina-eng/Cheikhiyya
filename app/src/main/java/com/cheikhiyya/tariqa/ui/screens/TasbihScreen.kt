@@ -85,7 +85,7 @@ fun TasbihScreen(onBack: () -> Unit) {
                 Text(
                     DHIKR_PHRASES[phraseIndex],
                     color = GoldLight,
-                    fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalSufiFont.current,
+                    fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalBodyFont.current,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
