@@ -26,6 +26,48 @@ import com.cheikhiyya.tariqa.settings.AppSettings
  */
 val LocalSufiFont = staticCompositionLocalOf<FontFamily> { FontFamily.Serif }
 
+/**
+ * خط النصوص «الإسكندرية» (Alexandria): للمقالات والأبيات والأذكار وباقي
+ * نصوص التطبيق. يُنزَّل أثناء البناء على GitHub إلى res/font/alexandria.ttf
+ * (خط متغيّر الوزن). إن لم يوجد نستعمل خط الهاتف العادي.
+ */
+val LocalBodyFont = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
+
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+@Suppress("DiscouragedApi")
+private fun loadAlexandria(context: android.content.Context): FontFamily {
+    val id = context.resources.getIdentifier("alexandria", "font", context.packageName)
+    if (id == 0) return FontFamily.Default
+    return FontFamily(
+        Font(id, FontWeight.Normal, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(400))),
+        Font(id, FontWeight.Medium, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(500))),
+        Font(id, FontWeight.SemiBold, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(600))),
+        Font(id, FontWeight.Bold, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(700))),
+    )
+}
+
+/** يطبّق خط النصوص على كل أنماط Material، فيصير الخط الافتراضي لكل التطبيق. */
+private fun typographyWith(font: FontFamily): Typography {
+    val t = CheikhiyyaTypography
+    return Typography(
+        displayLarge = t.displayLarge.copy(fontFamily = font),
+        displayMedium = t.displayMedium.copy(fontFamily = font),
+        displaySmall = t.displaySmall.copy(fontFamily = font),
+        headlineLarge = t.headlineLarge.copy(fontFamily = font),
+        headlineMedium = t.headlineMedium.copy(fontFamily = font),
+        headlineSmall = t.headlineSmall.copy(fontFamily = font),
+        titleLarge = t.titleLarge.copy(fontFamily = font),
+        titleMedium = t.titleMedium.copy(fontFamily = font),
+        titleSmall = t.titleSmall.copy(fontFamily = font),
+        bodyLarge = t.bodyLarge.copy(fontFamily = font),
+        bodyMedium = t.bodyMedium.copy(fontFamily = font),
+        bodySmall = t.bodySmall.copy(fontFamily = font),
+        labelLarge = t.labelLarge.copy(fontFamily = font),
+        labelMedium = t.labelMedium.copy(fontFamily = font),
+        labelSmall = t.labelSmall.copy(fontFamily = font),
+    )
+}
+
 @Suppress("DiscouragedApi")
 private fun loadAmiri(context: android.content.Context): FontFamily {
     val res = context.resources
@@ -87,6 +129,8 @@ private val EmeraldScheme = darkColorScheme(
 fun TariqaCheikhiyyaTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val sufi = remember { loadAmiri(context) }
+    val body = remember { loadAlexandria(context) }
+    val typography = remember(body) { typographyWith(body) }
 
     // حجم الخط: مقياس خط الهاتف × الاختيار المحفوظ داخل التطبيق
     val base = LocalDensity.current
@@ -95,6 +139,7 @@ fun TariqaCheikhiyyaTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalDensity provides scaledDensity,
         LocalSufiFont provides sufi,
+        LocalBodyFont provides body,
     ) {
         MaterialTheme(
             colorScheme = when {
@@ -102,7 +147,7 @@ fun TariqaCheikhiyyaTheme(content: @Composable () -> Unit) {
                 AppSettings.darkMode -> ClassicDarkScheme
                 else -> ClassicLightScheme
             },
-            typography = CheikhiyyaTypography,
+            typography = typography,
             content = content,
         )
     }
