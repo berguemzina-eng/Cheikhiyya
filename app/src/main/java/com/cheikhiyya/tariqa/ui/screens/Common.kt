@@ -46,6 +46,7 @@ import com.cheikhiyya.tariqa.ui.theme.Primary
 fun CheikhiyyaTopBar(
     title: String,
     onBack: () -> Unit,
+    showBack: Boolean = true,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     androidx.compose.foundation.layout.Box(
@@ -69,8 +70,12 @@ fun CheikhiyyaTopBar(
                 .padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+            if (showBack) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                }
+            } else {
+                Spacer(Modifier.width(12.dp))
             }
             androidx.compose.foundation.layout.Box(
                 modifier = Modifier
