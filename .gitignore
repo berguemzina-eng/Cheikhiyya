@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+.DS_Store
+*.jks
+*.keystore
+app/src/main/res/font/title_*.ttf
+app/src/main/res/font/body_*.ttf
+app/src/main/res/font/f_*.ttf
+app/src/main/assets/font_list.txt
