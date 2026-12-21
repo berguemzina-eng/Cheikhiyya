@@ -58,7 +58,7 @@ fun SearchScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
     Scaffold(
-        topBar = { CheikhiyyaTopBar(title = "البحث", onBack = onBack) },
+        topBar = { CheikhiyyaTopBar(title = "البحث", onBack = onBack, showBack = false) },
         containerColor = Cream,
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize()) {
