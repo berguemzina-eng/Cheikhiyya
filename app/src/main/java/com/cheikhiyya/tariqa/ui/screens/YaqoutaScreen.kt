@@ -87,7 +87,7 @@ fun YaqoutaScreen(onBack: () -> Unit, initialVerse: Int = -1) {
     }
 
     androidx.compose.material3.ProvideTextStyle(
-        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalSufiFont.current),
+        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalBodyFont.current),
     ) {
     Scaffold(
         topBar = {
