@@ -1,24 +1,20 @@
 # ============================================================
-#  خطوط التطبيق — غيّر هذا الملف فقط لتغيير الخط
+#  خطوط التطبيق — غيّر هذا الملف فقط لإضافة خطوط أو حذفها
 # ============================================================
 #
-#  اكتب بعد علامة = اسم أي خط من Google Fonts (fonts.google.com)
-#  كما هو مكتوب هناك بالإنجليزية، ثم احفظ الملف (Commit).
-#  البناء على GitHub ينزّل الخط تلقائياً ويضعه في التطبيق.
+#  كل الخطوط المكتوبة هنا تُوضع داخل التطبيق، ويختار المستعمل منها
+#  من «الإعدادات ← نوع الخط». الخط الأول في كل قائمة هو الافتراضي.
 #
-#  أمثلة لخطوط عناوين:  Amiri, Aref Ruqaa, Aref Ruqaa Ink, Ruwudu,
-#      Harmattan, Gulzar, Reem Kufi, Reem Kufi Ink, El Messiri,
-#      Katibeh, Qahiri, Kufam, Mirza, Rakkas, Lateef
+#  اكتب أسماء خطوط من Google Fonts (fonts.google.com) بالإنجليزية
+#  كما هي مكتوبة هناك، وافصل بينها بفاصلة , ثم احفظ (Commit).
+#  البناء على GitHub ينزّلها تلقائياً.
 #
-#  أمثلة لخطوط نصوص:  Alexandria, Noto Naskh Arabic, Cairo,
-#      Tajawal, Scheherazade New, IBM Plex Sans Arabic,
-#      Readex Pro, Noto Sans Arabic, Zain, Harmattan, Amiri
-#
-#  إن كُتب اسم خاطئ لا يتوقف البناء، ويظهر خط الهاتف العادي.
+#  ملاحظة: كل خط يزيد حجم التطبيق قليلاً (بين 100 و800 كيلوبايت).
+#  إن كُتب اسم خاطئ لا يتوقف البناء، ويُتجاهل ذلك الخط فقط.
 # ------------------------------------------------------------
 
-# خط العناوين (رأس الصفحات، اسم الطريقة، عناوين المقالات، صور المشاركة)
-TITLE=Amiri
+# خطوط العناوين (رأس الصفحات، اسم الطريقة، عناوين المقالات، صور المشاركة)
+TITLE_FONTS=Amiri, Aref Ruqaa, Aref Ruqaa Ink, Ruwudu, Harmattan, Reem Kufi, Reem Kufi Ink, El Messiri, Gulzar, Katibeh, Mirza, Lateef, Kufam, Rakkas, Qahiri
 
-# خط النصوص (المقالات، الأبيات، الأذكار، الأزرار وكل باقي التطبيق)
-BODY=Alexandria
+# خطوط النصوص (المقالات، الأبيات، الأذكار، الأزرار وكل باقي التطبيق)
+BODY_FONTS=Alexandria, Noto Naskh Arabic, Cairo, Tajawal, Scheherazade New, IBM Plex Sans Arabic, Readex Pro, Noto Sans Arabic, Amiri, Harmattan, Markazi Text, Zain, Lateef
