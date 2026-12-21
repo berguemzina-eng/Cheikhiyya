@@ -27,16 +27,14 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      # Tipografía árabe Amiri (estilo manuscrito, licencia OFL) descargada
-      # en cada compilación. Si la descarga falla, la app usa la letra del
-      # sistema y compila igual.
-      - name: Descargar tipografías (Amiri y Alexandria)
+      # Las tipografías se eligen en el archivo fonts.txt (raíz del proyecto).
+      # Si la descarga falla, la app usa la letra del sistema y compila igual.
+      - name: Descargar tipografías (fonts.txt)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p app/src/main/res/font
-          curl -fsSL -o app/src/main/res/font/amiri_regular.ttf https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf || echo "Amiri regular no descargada"
-          curl -fsSL -o app/src/main/res/font/amiri_bold.ttf https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Bold.ttf || echo "Amiri bold no descargada"
-          curl -fsSL -o app/src/main/res/font/alexandria.ttf "https://github.com/google/fonts/raw/main/ofl/alexandria/Alexandria%5Bwght%5D.ttf" || echo "Alexandria no descargada"
-          ls -la app/src/main/res/font
+          python3 .github/scripts/fetch_fonts.py
+          ls -la app/src/main/res/font || true
 
       - name: Compilar APK (debug, instalable directamente)
         run: gradle assembleDebug --no-daemon
