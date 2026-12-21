@@ -24,12 +24,13 @@ object ShareCard {
     private const val W = 1080
     private const val H = 1350
 
-    @Suppress("DiscouragedApi")
+    /** خط العناوين المختار في الإعدادات، أو خط الهاتف إن لم يوجد. */
     private fun amiri(context: Context, bold: Boolean): Typeface {
-        val name = if (bold) "title_bold" else "title_regular"
-        val id = context.resources.getIdentifier(name, "font", context.packageName)
-        val tf = if (id != 0) runCatching { ResourcesCompat.getFont(context, id) }.getOrNull() else null
-        return tf ?: Typeface.create(Typeface.SERIF, if (bold) Typeface.BOLD else Typeface.NORMAL)
+        val cat = com.cheikhiyya.tariqa.ui.theme.FontCatalog
+        cat.load(context)
+        val slug = cat.resolveTitle(com.cheikhiyya.tariqa.settings.AppSettings.titleFont)
+        return cat.typeface(context, slug, bold)
+            ?: Typeface.create(Typeface.SERIF, if (bold) Typeface.BOLD else Typeface.NORMAL)
     }
 
     fun share(context: Context, mainText: String, caption: String) {
