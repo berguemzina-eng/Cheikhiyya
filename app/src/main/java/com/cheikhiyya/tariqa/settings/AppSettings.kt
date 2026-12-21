@@ -67,6 +67,28 @@ object AppSettings {
             ?.apply()
     }
 
+    // ===================== نوع الخط =====================
+    private const val KEY_TITLE_FONT = "title_font"
+    private const val KEY_BODY_FONT = "body_font"
+
+    /** خط العناوين المختار (فارغ = الافتراضي، أي الأول في fonts.txt). */
+    var titleFont by mutableStateOf("")
+        private set
+
+    /** خط النصوص المختار (فارغ = الافتراضي). */
+    var bodyFont by mutableStateOf("")
+        private set
+
+    fun updateTitleFont(slug: String) {
+        titleFont = slug
+        prefs?.edit()?.putString(KEY_TITLE_FONT, slug)?.apply()
+    }
+
+    fun updateBodyFont(slug: String) {
+        bodyFont = slug
+        prefs?.edit()?.putString(KEY_BODY_FONT, slug)?.apply()
+    }
+
     fun updateClassicDesign(classic: Boolean) {
         classicDesign = classic
         prefs?.edit()?.putBoolean(KEY_CLASSIC, classic)?.apply()
@@ -78,6 +100,8 @@ object AppSettings {
         prefs = p
         darkMode = p.getBoolean(KEY_DARK, false)
         classicDesign = p.getBoolean(KEY_CLASSIC, true)
+        titleFont = p.getString(KEY_TITLE_FONT, "").orEmpty()
+        bodyFont = p.getString(KEY_BODY_FONT, "").orEmpty()
         remindersEnabled = p.getBoolean(KEY_REMIND, false)
         morningMinutes = p.getInt(KEY_MORNING, 6 * 60 + 30)
         eveningMinutes = p.getInt(KEY_EVENING, 19 * 60)
