@@ -20,12 +20,12 @@ import androidx.compose.ui.unit.sp
 import com.cheikhiyya.tariqa.settings.AppSettings
 
 /**
- * خط العناوين المختار في fonts.txt (TITLE). يُنزَّل أثناء البناء على GitHub
+ * خط العناوين المختار في الإعدادات (من قائمة TITLE_FONTS في fonts.txt). يُنزَّل أثناء البناء على GitHub
  * إلى res/font. إن لم يوجد نستعمل خط الهاتف، ويبقى التطبيق يعمل.
  */
 val LocalSufiFont = staticCompositionLocalOf<FontFamily> { FontFamily.Serif }
 
-/** خط النصوص المختار في fonts.txt (BODY). */
+/** خط النصوص المختار في الإعدادات (من قائمة BODY_FONTS في fonts.txt). */
 val LocalBodyFont = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
 
 /** يطبّق خط النصوص على كل أنماط Material، فيصير الخط الافتراضي لكل التطبيق. */
@@ -48,27 +48,6 @@ private fun typographyWith(font: FontFamily): Typography {
         labelMedium = t.labelMedium.copy(fontFamily = font),
         labelSmall = t.labelSmall.copy(fontFamily = font),
     )
-}
-
-/**
- * يحمّل خطاً نزّله البناء من fonts.txt: <prefix>_regular و<prefix>_bold.
- * الخطوط المتغيّرة الوزن تأخذ الوزن من variationSettings، والعادية تتجاهلها.
- */
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-@Suppress("DiscouragedApi")
-private fun loadFamily(context: android.content.Context, prefix: String, fallback: FontFamily): FontFamily {
-    val res = context.resources
-    val pkg = context.packageName
-    val regular = res.getIdentifier("${prefix}_regular", "font", pkg)
-    if (regular == 0) return fallback
-    val bold = res.getIdentifier("${prefix}_bold", "font", pkg).takeIf { it != 0 } ?: regular
-    fun w(id: Int, weight: Int) = Font(
-        id, FontWeight(weight),
-        variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
-            androidx.compose.ui.text.font.FontVariation.weight(weight)
-        )
-    )
-    return FontFamily(w(regular, 400), w(regular, 500), w(bold, 600), w(bold, 700))
 }
 
 private val CheikhiyyaTypography = Typography(
@@ -119,8 +98,11 @@ private val EmeraldScheme = darkColorScheme(
 @Composable
 fun TariqaCheikhiyyaTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val sufi = remember { loadFamily(context, "title", FontFamily.Serif) }
-    val body = remember { loadFamily(context, "body", FontFamily.Default) }
+    remember { FontCatalog.load(context) }
+    val titleSlug = FontCatalog.resolveTitle(AppSettings.titleFont)
+    val bodySlug = FontCatalog.resolveBody(AppSettings.bodyFont)
+    val sufi = remember(titleSlug) { FontCatalog.family(context, titleSlug, FontFamily.Serif) }
+    val body = remember(bodySlug) { FontCatalog.family(context, bodySlug, FontFamily.Default) }
     val typography = remember(body) { typographyWith(body) }
 
     // حجم الخط: مقياس خط الهاتف × الاختيار المحفوظ داخل التطبيق
