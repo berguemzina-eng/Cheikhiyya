@@ -50,7 +50,6 @@ private fun typographyWith(font: FontFamily): Typography {
     )
 }
 
-@Suppress("DiscouragedApi")
 /**
  * يحمّل خطاً نزّله البناء من fonts.txt: <prefix>_regular و<prefix>_bold.
  * الخطوط المتغيّرة الوزن تأخذ الوزن من variationSettings، والعادية تتجاهلها.
