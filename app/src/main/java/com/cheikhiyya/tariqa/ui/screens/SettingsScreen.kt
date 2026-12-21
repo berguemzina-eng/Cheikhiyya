@@ -17,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.FontDownload
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
@@ -161,6 +163,38 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             }
 
+            // ===== نوع الخط =====
+            val ctx = LocalContext.current
+            remember { com.cheikhiyya.tariqa.ui.theme.FontCatalog.load(ctx) }
+            val catalog = com.cheikhiyya.tariqa.ui.theme.FontCatalog
+            if (catalog.titleFonts.isNotEmpty() || catalog.bodyFonts.isNotEmpty()) {
+                SettingsCard(icon = Icons.Filled.FontDownload, title = "نوع الخط") {
+                    if (catalog.titleFonts.isNotEmpty()) {
+                        FontPicker(
+                            label = "خط العناوين",
+                            sample = "الطريقة الشيخية",
+                            fonts = catalog.titleFonts,
+                            selected = catalog.resolveTitle(AppSettings.titleFont),
+                            onSelect = { AppSettings.updateTitleFont(it) },
+                        )
+                    }
+                    if (catalog.bodyFonts.isNotEmpty()) {
+                        Spacer(Modifier.height(12.dp))
+                        FontPicker(
+                            label = "خط النصوص",
+                            sample = "بدأت بحمد الله",
+                            fonts = catalog.bodyFonts,
+                            selected = catalog.resolveBody(AppSettings.bodyFont),
+                            onSelect = { AppSettings.updateBodyFont(it) },
+                        )
+                    }
+                    TextButton(onClick = {
+                        AppSettings.updateTitleFont("")
+                        AppSettings.updateBodyFont("")
+                    }) { Text("الخطوط الأصلية", color = PrimaryText) }
+                }
+            }
+
             // ===== حجم الخط =====
             SettingsCard(icon = Icons.Filled.TextFields, title = "حجم الخط") {
                 val percent = (AppSettings.fontScale * 100).toInt()
@@ -256,6 +290,64 @@ private fun SettingsCard(icon: ImageVector, title: String, content: @Composable 
         }
         Spacer(Modifier.height(8.dp))
         content()
+    }
+}
+
+@Composable
+private fun FontPicker(
+    label: String,
+    sample: String,
+    fonts: List<com.cheikhiyya.tariqa.ui.theme.AppFont>,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    Text(
+        label,
+        color = TextMuted,
+        fontSize = 13.sp,
+        textAlign = TextAlign.Right,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Spacer(Modifier.height(6.dp))
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        fonts.forEach { font ->
+            val isSel = font.slug == selected
+            val family = remember(font.slug) {
+                com.cheikhiyya.tariqa.ui.theme.FontCatalog.family(context, font.slug, androidx.compose.ui.text.font.FontFamily.Default)
+            }
+            val shape = RoundedCornerShape(12.dp)
+            Column(
+                modifier = Modifier
+                    .width(112.dp)
+                    .background(if (isSel) Primary else Cream, shape)
+                    .border(if (isSel) 2.dp else 1.dp, if (isSel) Gold else BorderColor, shape)
+                    .clickable { onSelect(font.slug) }
+                    .padding(vertical = 10.dp, horizontal = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    sample,
+                    fontFamily = family,
+                    color = if (isSel) com.cheikhiyya.tariqa.ui.theme.GoldLight else TextDark,
+                    fontSize = 17.sp,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    if (isSel) "✓ ${font.label}" else font.label,
+                    color = if (isSel) androidx.compose.ui.graphics.Color(0xFFEFE7D3) else TextMuted,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
 
