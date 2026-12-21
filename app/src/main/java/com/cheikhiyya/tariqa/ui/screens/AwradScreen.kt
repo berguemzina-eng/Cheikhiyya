@@ -54,17 +54,17 @@ fun AwradScreen(onNavigate: (String) -> Unit) {
     val count = WIRD_ITEMS.count { it.id in done }
     val total = WIRD_ITEMS.size
 
+    Column(modifier = Modifier.fillMaxSize().background(com.cheikhiyya.tariqa.ui.theme.Cream)) {
+    CheikhiyyaTopBar(title = "الأوراد", onBack = {}, showBack = false)
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(com.cheikhiyya.tariqa.ui.theme.Cream),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
     ) {
         item {
             Column(
-                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 20.dp, bottom = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("الأوراد", color = com.cheikhiyya.tariqa.ui.theme.PrimaryText, fontFamily = LocalSufiFont.current, fontWeight = FontWeight.Bold, fontSize = 26.sp)
-                Spacer(Modifier.height(14.dp))
                 ProgressRing(fraction = count.toFloat() / total, size = 130.dp, stroke = 10.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("$count / $total", color = TextDark, fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -92,6 +92,7 @@ fun AwradScreen(onNavigate: (String) -> Unit) {
                 onOpen = { onNavigate(item.destination) },
             )
         }
+    }
     }
 }
 
