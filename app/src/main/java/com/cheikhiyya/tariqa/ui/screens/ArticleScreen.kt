@@ -66,6 +66,7 @@ import com.cheikhiyya.tariqa.ui.theme.ReaderText
 fun ArticleScreen(article: Article, onBack: () -> Unit, onOpen: (String) -> Unit = {}) {
     val context = LocalContext.current
     val sufi = LocalSufiFont.current
+    val body = com.cheikhiyya.tariqa.ui.theme.LocalBodyFont.current
     val imageId = remember(article.imageRes) { resourceId(context, article.imageRes, "drawable") }
     val audioId = remember(article.audioRes) { resourceId(context, article.audioRes, "raw") }
     val siblings = remember(article.id) { menuSiblings(article.id) }
@@ -180,7 +181,7 @@ fun ArticleScreen(article: Article, onBack: () -> Unit, onOpen: (String) -> Unit
                         Text(
                             text,
                             color = ReaderText,
-                            fontFamily = sufi,
+                            fontFamily = body,
                             fontSize = 19.sp,
                             lineHeight = 36.sp,
                             textAlign = TextAlign.Justify,
@@ -192,7 +193,7 @@ fun ArticleScreen(article: Article, onBack: () -> Unit, onOpen: (String) -> Unit
                         Text(
                             paragraph,
                             color = ReaderAccent,
-                            fontFamily = sufi,
+                            fontFamily = body,
                             fontWeight = FontWeight.Bold,
                             fontSize = 19.sp,
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
@@ -201,7 +202,7 @@ fun ArticleScreen(article: Article, onBack: () -> Unit, onOpen: (String) -> Unit
                     else -> Text(
                         paragraph,
                         color = ReaderText,
-                        fontFamily = sufi,
+                        fontFamily = body,
                         fontSize = 18.sp,
                         lineHeight = 34.sp,
                         textAlign = TextAlign.Justify,
