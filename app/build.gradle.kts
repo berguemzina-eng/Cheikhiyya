@@ -11,8 +11,8 @@ android {
         applicationId = "com.cheikhiyya.tariqa"
         minSdk = 26
         targetSdk = 34
-        versionCode = 16
-        versionName = "3.2"
+        versionCode = 18
+        versionName = "3.4"
     }
 
     // توقيع نسخة النشر (Google Play). المفتاح لا يوضع داخل المشروع أبدا:
