@@ -26,7 +26,7 @@ object ShareCard {
 
     @Suppress("DiscouragedApi")
     private fun amiri(context: Context, bold: Boolean): Typeface {
-        val name = if (bold) "amiri_bold" else "amiri_regular"
+        val name = if (bold) "title_bold" else "title_regular"
         val id = context.resources.getIdentifier(name, "font", context.packageName)
         val tf = if (id != 0) runCatching { ResourcesCompat.getFont(context, id) }.getOrNull() else null
         return tf ?: Typeface.create(Typeface.SERIF, if (bold) Typeface.BOLD else Typeface.NORMAL)
