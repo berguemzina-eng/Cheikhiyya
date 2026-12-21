@@ -30,11 +30,12 @@ jobs:
       # Tipografía árabe Amiri (estilo manuscrito, licencia OFL) descargada
       # en cada compilación. Si la descarga falla, la app usa la letra del
       # sistema y compila igual.
-      - name: Descargar tipografía Amiri
+      - name: Descargar tipografías (Amiri y Alexandria)
         run: |
           mkdir -p app/src/main/res/font
           curl -fsSL -o app/src/main/res/font/amiri_regular.ttf https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf || echo "Amiri regular no descargada"
           curl -fsSL -o app/src/main/res/font/amiri_bold.ttf https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Bold.ttf || echo "Amiri bold no descargada"
+          curl -fsSL -o app/src/main/res/font/alexandria.ttf "https://github.com/google/fonts/raw/main/ofl/alexandria/Alexandria%5Bwght%5D.ttf" || echo "Alexandria no descargada"
           ls -la app/src/main/res/font
 
       - name: Compilar APK (debug, instalable directamente)
