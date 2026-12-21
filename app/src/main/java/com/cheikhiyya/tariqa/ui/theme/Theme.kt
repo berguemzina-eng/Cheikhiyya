@@ -20,31 +20,13 @@ import androidx.compose.ui.unit.sp
 import com.cheikhiyya.tariqa.settings.AppSettings
 
 /**
- * خط «أميري» (طابع المخطوطات) للنصوص الصوفية: الأبيات، الأذكار، المقالات.
- * ملفات الخط تُنزَّل أثناء البناء على GitHub إلى res/font. إن لم توجد،
- * نستعمل خط النسخ الافتراضي للهاتف، ويبقى التطبيق يعمل.
+ * خط العناوين المختار في fonts.txt (TITLE). يُنزَّل أثناء البناء على GitHub
+ * إلى res/font. إن لم يوجد نستعمل خط الهاتف، ويبقى التطبيق يعمل.
  */
 val LocalSufiFont = staticCompositionLocalOf<FontFamily> { FontFamily.Serif }
 
-/**
- * خط النصوص «الإسكندرية» (Alexandria): للمقالات والأبيات والأذكار وباقي
- * نصوص التطبيق. يُنزَّل أثناء البناء على GitHub إلى res/font/alexandria.ttf
- * (خط متغيّر الوزن). إن لم يوجد نستعمل خط الهاتف العادي.
- */
+/** خط النصوص المختار في fonts.txt (BODY). */
 val LocalBodyFont = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
-
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-@Suppress("DiscouragedApi")
-private fun loadAlexandria(context: android.content.Context): FontFamily {
-    val id = context.resources.getIdentifier("alexandria", "font", context.packageName)
-    if (id == 0) return FontFamily.Default
-    return FontFamily(
-        Font(id, FontWeight.Normal, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(400))),
-        Font(id, FontWeight.Medium, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(500))),
-        Font(id, FontWeight.SemiBold, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(600))),
-        Font(id, FontWeight.Bold, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(700))),
-    )
-}
 
 /** يطبّق خط النصوص على كل أنماط Material، فيصير الخط الافتراضي لكل التطبيق. */
 private fun typographyWith(font: FontFamily): Typography {
@@ -69,15 +51,25 @@ private fun typographyWith(font: FontFamily): Typography {
 }
 
 @Suppress("DiscouragedApi")
-private fun loadAmiri(context: android.content.Context): FontFamily {
+/**
+ * يحمّل خطاً نزّله البناء من fonts.txt: <prefix>_regular و<prefix>_bold.
+ * الخطوط المتغيّرة الوزن تأخذ الوزن من variationSettings، والعادية تتجاهلها.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+@Suppress("DiscouragedApi")
+private fun loadFamily(context: android.content.Context, prefix: String, fallback: FontFamily): FontFamily {
     val res = context.resources
     val pkg = context.packageName
-    val regular = res.getIdentifier("amiri_regular", "font", pkg)
-    val bold = res.getIdentifier("amiri_bold", "font", pkg)
-    if (regular == 0) return FontFamily.Serif
-    val fonts = mutableListOf(Font(regular, FontWeight.Normal))
-    if (bold != 0) fonts += Font(bold, FontWeight.Bold)
-    return FontFamily(fonts)
+    val regular = res.getIdentifier("${prefix}_regular", "font", pkg)
+    if (regular == 0) return fallback
+    val bold = res.getIdentifier("${prefix}_bold", "font", pkg).takeIf { it != 0 } ?: regular
+    fun w(id: Int, weight: Int) = Font(
+        id, FontWeight(weight),
+        variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
+            androidx.compose.ui.text.font.FontVariation.weight(weight)
+        )
+    )
+    return FontFamily(w(regular, 400), w(regular, 500), w(bold, 600), w(bold, 700))
 }
 
 private val CheikhiyyaTypography = Typography(
@@ -128,8 +120,8 @@ private val EmeraldScheme = darkColorScheme(
 @Composable
 fun TariqaCheikhiyyaTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val sufi = remember { loadAmiri(context) }
-    val body = remember { loadAlexandria(context) }
+    val sufi = remember { loadFamily(context, "title", FontFamily.Serif) }
+    val body = remember { loadFamily(context, "body", FontFamily.Default) }
     val typography = remember(body) { typographyWith(body) }
 
     // حجم الخط: مقياس خط الهاتف × الاختيار المحفوظ داخل التطبيق
