@@ -28,7 +28,7 @@ import com.cheikhiyya.tariqa.ui.theme.*
 @Composable
 fun HadraScreen(onBack: () -> Unit) {
     androidx.compose.material3.ProvideTextStyle(
-        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalSufiFont.current),
+        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalBodyFont.current),
     ) {
     Scaffold(
         topBar = {
