@@ -247,7 +247,7 @@ fun HikmaOfDayCard(modifier: Modifier = Modifier) {
             Text(
                 "«${hikma.text}»",
                 color = TextDark,
-                fontFamily = sufi,
+                fontFamily = com.cheikhiyya.tariqa.ui.theme.LocalBodyFont.current,
                 fontSize = 15.sp,
                 lineHeight = 24.sp,
                 maxLines = 2,
