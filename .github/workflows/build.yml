@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # para publicar el APK en Releases
     env:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
     steps:
@@ -36,6 +38,13 @@ jobs:
           python3 .github/scripts/fetch_fonts.py
           ls -la app/src/main/res/font || true
 
+      # Clave de prueba fija: cada APK nuevo se instala encima del anterior.
+      # No es la clave de Google Play, que sigue en los secretos.
+      - name: Usar siempre la misma clave de prueba
+        run: |
+          mkdir -p "$HOME/.android"
+          base64 -d tools/debug-keystore.b64 > "$HOME/.android/debug.keystore"
+
       - name: Compilar APK (debug, instalable directamente)
         run: gradle assembleDebug --no-daemon
 
@@ -44,6 +53,19 @@ jobs:
         with:
           name: cheikhiyya-app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # Enlace fijo: la app "Tele al Día" lo usa para encontrar versiones nuevas.
+      - name: Publicar APK en Releases
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk cheikhiyya.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest cheikhiyya.apk --clobber
+          else
+            gh release create latest cheikhiyya.apk --title "Cheikhiyya: última versión" --notes "Descarga cheikhiyya.apk e instálalo." --target "$GITHUB_SHA" --latest
+          fi
 
       # ===== Versión firmada para Google Play (solo si configuraste los secretos) =====
       - name: Preparar clave de firma
