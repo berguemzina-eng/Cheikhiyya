@@ -44,6 +44,8 @@ jobs:
         run: |
           mkdir -p "$HOME/.android"
           base64 -d tools/debug-keystore.b64 > "$HOME/.android/debug.keystore"
+          # Sin esto, Gradle busca la clave en otra carpeta y crea una distinta cada vez.
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
 
       - name: Compilar APK (debug, instalable directamente)
         run: gradle assembleDebug --no-daemon
